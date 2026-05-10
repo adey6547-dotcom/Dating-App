@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dating App Web Version</title>
+<style>
+    body {
+        margin:0;
+        font-family: Arial, sans-serif;
+        background:#f8f8f8;
+    }
+    header {
+        background:#ff3366;
+        padding:15px;
+        text-align:center;
+        color:white;
+        font-size:24px;
+        font-weight:bold;
+    }
+    .container {
+        width:90%;
+        margin:20px auto;
+        display:grid;
+        grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+        gap:20px;
+    }
+    .card {
+        background:white;
+        padding:15px;
+        border-radius:8px;
+        box-shadow:0 4px 8px rgba(0,0,0,0.1);
+        text-align:center;
+    }
+    .card img {
+        width:100%;
+        height:230px;
+        object-fit:cover;
+        border-radius:8px;
+    }
+    button {
+        background:#ff3366;
+        color:white;
+        border:none;
+        padding:10px 18px;
+        border-radius:6px;
+        margin-top:10px;
+        cursor:pointer;
+        font-weight:bold;
+    }
+    #paymentBox {
+        position:fixed;
+        top:0; left:0;
+        width:100%; height:100%;
+        background:rgba(0,0,0,0.7);
+        display:none;
+        justify-content:center;
+        align-items:center;
+    }
+    #paymentContent {
+        background:white;
+        padding:20px;
+        width:320px;
+        border-radius:10px;
+        text-align:center;
+    }
+    #paymentContent img { width:250px; }
+</style>
+</head>
+<body>
+
+<header>DATING APP – WEB VERSION</header>
+
+<div class="container">
+
+    <!-- 10 GIRL PROFILES -->
+    <script>
+        const girls = [
+            {name:"Priya Sharma", age:24, img:"https://source.unsplash.com/featured/?girl,1"},
+            {name:"Nisha Kapoor", age:26, img:"https://source.unsplash.com/featured/?woman,2"},
+            {name:"Riya Mukherjee", age:23, img:"https://source.unsplash.com/featured/?girl,3"},
+            {name:"Kavita Singh", age:28, img:"https://source.unsplash.com/featured/?woman,4"},
+            {name:"Aditi Verma", age:25, img:"https://source.unsplash.com/featured/?indian,woman"},
+            {name:"Sneha Jain", age:27, img:"https://source.unsplash.com/featured/?girl,5"},
+            {name:"Pooja Das", age:24, img:"https://source.unsplash.com/featured/?indian,girl"},
+            {name:"Maya Sen", age:29, img:"https://source.unsplash.com/featured/?lady,6"},
+            {name:"Sakshi Agarwal", age:22, img:"https://source.unsplash.com/featured/?cute,girl"},
+            {name:"Deepa Bhabhi", age:30, img:"https://source.unsplash.com/featured/?indian,woman,beautiful"}
+        ];
+
+        document.write(
+            girls.map(g=>
+                `<div class='card'>
+                    <img src="${g.img}">
+                    <h3>${g.name}</h3>
+                    <p>Age: ${g.age}</p>
+                    <button onclick="payNow()">Connect</button>
+                </div>`
+            ).join("")
+        );
+    </script>
+
+</div>
+
+<!-- PAYMENT SECTION -->
+<div id="paymentBox">
+    <div id="paymentContent">
+        <h2>Pay to Connect</h2>
+        <p>Amount: <b>₹199</b></p>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=upi://pay?pa=adey6547@axl&pn=DatingApp&am=199&cu=INR">
+        <br><br>
+        <button onclick="closePay()">Close</button>
+    </div>
+</div>
+
+<script>
+    function payNow(){
+        document.getElementById('paymentBox').style.display = "flex";
+    }
+    function closePay(){
+        document.getElementById('paymentBox').style.display = "none";
+    }
+
+    // Mock backend simulation
+    function backendConnect(status){
+        console.log("Backend Connected → STATUS:", status);
+    }
+    backendConnect("ACTIVE");
+</script>
+
+</body>
+</html>
